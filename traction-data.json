@@ -1,0 +1,300 @@
+{
+ "as_of": "2026-12-07",
+ "entries_as_of": "2026-12-08",
+ "headline": {
+  "enrolled_sires": 442,
+  "users": 1361,
+  "competitors": 677,
+  "entries_all_time": 1712
+ },
+ "entries_by_year": {
+  "2024": 263,
+  "2025": 551,
+  "2026": 898
+ },
+ "season_entrants": {
+  "2024": 98,
+  "2025": 126,
+  "2026": 291
+ },
+ "eligible_offspring": {
+  "count": 60198,
+  "as_of": "Aug 2026"
+ },
+ "credited_to_horsemen": {
+  "amount": 474319,
+  "period": "2024-2025",
+  "cash_paid_pending": true
+ },
+ "revenue": {
+  "headline": "About $1M in program revenue since launch (Dec 2023)"
+ },
+ "season_purses": {
+  "show": true,
+  "2024": {
+   "total": 275178,
+   "bonuses": 120000
+  },
+  "2025": {
+   "total": 199363,
+   "bonuses": 10000
+  }
+ },
+ "leaderboards": {
+  "base": "https://legendarystakes.com/leaderboard/",
+  "2026": "https://legendarystakes.com/leaderboard/?season=2026",
+  "2025": "https://legendarystakes.com/leaderboard/?season=2025",
+  "2024": "https://legendarystakes.com/leaderboard/?season=2024"
+ },
+ "history": [
+  {
+   "month": "Apr 2024",
+   "season": "2024",
+   "users": 357,
+   "competitors": 133,
+   "sires": 462
+  },
+  {
+   "month": "May 2024",
+   "season": "2024",
+   "users": 385,
+   "competitors": 164,
+   "sires": 463
+  },
+  {
+   "month": "Jun 2024",
+   "season": "2024",
+   "users": 406,
+   "competitors": 166,
+   "sires": 464
+  },
+  {
+   "month": "Jul 2024",
+   "season": "2024",
+   "users": 427,
+   "competitors": 167,
+   "sires": 464
+  },
+  {
+   "month": "Aug 2024",
+   "season": "2024",
+   "users": 460,
+   "competitors": 173,
+   "sires": 464
+  },
+  {
+   "month": "Sep 2024",
+   "season": "2024",
+   "users": 484,
+   "competitors": 184,
+   "sires": 464
+  },
+  {
+   "month": "Oct 2024",
+   "season": "2024",
+   "users": 520,
+   "competitors": 191,
+   "sires": 464
+  },
+  {
+   "month": "Nov 2024",
+   "season": "2024",
+   "users": 549,
+   "competitors": 209,
+   "sires": 464
+  },
+  {
+   "month": "Dec 2024",
+   "season": "2024",
+   "users": 621,
+   "competitors": 242,
+   "sires": 467
+  },
+  {
+   "month": "Jan 2025",
+   "season": "2025",
+   "users": 714,
+   "competitors": 270,
+   "sires": 468
+  },
+  {
+   "month": "Feb 2025",
+   "season": "2025",
+   "users": 846,
+   "competitors": 321,
+   "sires": 459
+  },
+  {
+   "month": "Mar 2025",
+   "season": "2025",
+   "users": 964,
+   "competitors": 345,
+   "sires": 459
+  },
+  {
+   "month": "Apr 2025",
+   "season": "2025",
+   "users": 1006,
+   "competitors": 358,
+   "sires": 459
+  },
+  {
+   "month": "May 2025",
+   "season": "2025",
+   "users": 1034,
+   "competitors": 364,
+   "sires": 459
+  },
+  {
+   "month": "Jun 2025",
+   "season": "2025",
+   "users": 1085,
+   "competitors": 375,
+   "sires": 459
+  },
+  {
+   "month": "Jul 2025",
+   "season": "2025",
+   "users": 1100,
+   "competitors": 387,
+   "sires": 459
+  },
+  {
+   "month": "Aug 2025",
+   "season": "2025",
+   "users": 1138,
+   "competitors": 416,
+   "sires": 460
+  },
+  {
+   "month": "Sep 2025",
+   "season": "2025",
+   "users": 1161,
+   "competitors": 427,
+   "sires": 460
+  },
+  {
+   "month": "Oct 2025",
+   "season": "2025",
+   "users": 1186,
+   "competitors": 437,
+   "sires": 460
+  },
+  {
+   "month": "Nov 2025",
+   "season": "2025",
+   "users": 1210,
+   "competitors": 449,
+   "sires": 461
+  },
+  {
+   "month": "Dec 2025",
+   "season": "2025",
+   "users": 1226,
+   "competitors": 453,
+   "sires": 462
+  },
+  {
+   "month": "Jan 2026",
+   "season": "2026",
+   "users": 1272,
+   "competitors": 473,
+   "sires": 462
+  },
+  {
+   "month": "Feb 2026",
+   "season": "2026",
+   "users": 1297,
+   "competitors": 487,
+   "sires": 462
+  },
+  {
+   "month": "Mar 2026",
+   "season": "2026",
+   "users": 1305,
+   "competitors": 490,
+   "sires": 446
+  },
+  {
+   "month": "Apr 2026",
+   "season": "2026",
+   "date": "2026-04-01",
+   "users": 1309,
+   "competitors": 497,
+   "sires": 448
+  },
+  {
+   "month": "May 2026",
+   "season": "2026",
+   "date": "2026-05-01",
+   "users": 1325,
+   "competitors": 506,
+   "sires": 447
+  },
+  {
+   "month": "Jun 2026",
+   "season": "2026",
+   "date": "2026-06-01",
+   "users": 1332,
+   "competitors": 505,
+   "sires": 448
+  },
+  {
+   "month": "Jul 2026",
+   "season": "2026",
+   "date": "2026-07-01",
+   "users": 1347,
+   "competitors": 558,
+   "sires": 455
+  },
+  {
+   "month": "Aug 2026",
+   "season": "2026",
+   "date": "2026-08-01",
+   "users": 1354,
+   "competitors": 569,
+   "sires": 460
+  },
+  {
+   "month": "Sep 2026",
+   "season": "2026",
+   "date": "2026-09-01",
+   "users": 1360,
+   "competitors": 572,
+   "sires": 463
+  },
+  {
+   "month": "Oct 2026",
+   "season": "2026",
+   "date": "2026-10-01",
+   "users": 1368,
+   "competitors": 585,
+   "sires": 463
+  },
+  {
+   "month": "Nov 2026",
+   "season": "2026",
+   "date": "2026-11-01",
+   "users": 1351,
+   "competitors": 613,
+   "sires": 442
+  },
+  {
+   "month": "Dec 2026",
+   "season": "2026",
+   "date": "2026-12-07",
+   "users": 1361,
+   "competitors": 677,
+   "sires": 442
+  }
+ ],
+ "sources": {
+  "headline": "Daily Program Status Update email, 12/7/2026 (sires, users, competitors)",
+  "entries": "Legendary Stakes app, 12/8/2026; 2024 263, 2025 551, 2026 898 (sum 1,712)",
+  "season_entrants": "Live leaderboards, Ranked Entrants: 2024 98, 2025 126, 2026 291 (through Oct 26)",
+  "history": "Apr 2024-Mar 2026 from the prior dashboard table; Apr 2026-Dec 2026 from first-of-month Program Status Update emails and 12/7/2026",
+  "eligible_offspring": "Master Sire File, Aug 2026",
+  "credited_to_horsemen": "Shane, 12/9/2026; cash-paid figure pending",
+  "season_purses": "Prior dashboard figures; bonus split confirmed by Shane 12/9/2026"
+ }
+}

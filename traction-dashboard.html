@@ -32,7 +32,6 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 .header-right .label { color: rgba(255,255,255,0.6); font-family: 'Saira Condensed', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; }
 .header-right .value { color: white; font-size: 16px; font-weight: 600; }
 .header-right .note { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 2px; }
-.confidential { color: rgba(255,255,255,0.3); font-family: 'Saira Condensed', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-top: 8px; }
 .season-toggle { display: flex; gap: 8px; margin-bottom: 24px; }
 .season-btn { padding: 8px 20px; border: 2px solid var(--border); border-radius: 8px; background: white; color: var(--text-light); font-family: 'Saira Condensed', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s; }
 .season-btn.active { border-color: var(--navy); background: var(--navy); color: white; }
@@ -57,6 +56,10 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 .revenue-banner .rev-value { font-family: 'Saira Condensed', sans-serif; font-size: 34px; font-weight: 800; color: var(--navy); }
 .revenue-banner .rev-note { font-size: 12px; color: var(--text-light); }
 .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-light); }
+.lb-links { display: flex; flex-direction: column; gap: 12px; }
+.lb-link { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border: 2px solid var(--border); border-radius: 10px; background: white; color: var(--navy); text-decoration: none; font-family: 'Saira Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; transition: all 0.15s; }
+.lb-link em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; }
+.lb-link:hover { border-color: var(--gold); background: var(--bg); }
 @media (max-width: 768px) {
 .charts-grid { grid-template-columns: 1fr; }
 .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -77,10 +80,9 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 </div>
 </div>
 <div class="header-right">
-<div class="label">Updated</div>
-<div class="value">October 2026</div>
-<div class="note">Monthly activity actuals through March 2026</div>
-<div class="confidential">Confidential</div>
+<div class="label">As of</div>
+<div class="value" id="hdr-asof">Dec 7, 2026</div>
+<div class="note" id="hdr-note">Entries as of Dec 8, 2026</div>
 </div>
 </div>
 
@@ -99,40 +101,40 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 <div class="kpi-context">Horses linked to sire, dam, owner and breeder</div>
 </div>
 <div class="kpi-card highlight">
-<div class="kpi-label">Paid Out to Horsemen</div>
-<div class="kpi-value">$475K+</div>
-<div class="kpi-change">&#9650; Through 2025</div>
-<div class="kpi-context">Purses and royalties, win or lose</div>
+<div class="kpi-label">Credited to Horsemen</div>
+<div class="kpi-value" id="kpi-credited">$474,319</div>
+<div class="kpi-change" id="kpi-credited-change">&#9650; 2024&ndash;2025</div>
+<div class="kpi-context">Purses and royalties, win or lose &middot; cash-paid figure pending</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Enrolled Sires</div>
-<div class="kpi-value" id="kpi-sires">446</div>
+<div class="kpi-value" id="kpi-sires">442</div>
 <div class="kpi-change" id="kpi-sires-change">&#9650; Lifetime commitments</div>
-<div class="kpi-context">60,515+ eligible horses, growing daily</div>
+<div class="kpi-context" id="kpi-eligible">60,198 eligible offspring as of Aug 2026</div>
 </div>
 <div class="kpi-card highlight">
-<div class="kpi-label">Gross Revenue (2024-2025)</div>
-<div class="kpi-value" id="kpi-revenue">$1M+</div>
-<div class="kpi-change" id="kpi-rev-change">&#9650; Two completed seasons</div>
-<div class="kpi-context">Entry fees + sire enrollments + discipline unlocks</div>
+<div class="kpi-label">Program Revenue</div>
+<div class="kpi-value" id="kpi-revenue">~$1M</div>
+<div class="kpi-change" id="kpi-rev-change">&#9650; Since launch (Dec 2023)</div>
+<div class="kpi-context" id="kpi-rev-context">About $1M in program revenue since launch (Dec 2023)</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Total Users</div>
-<div class="kpi-value" id="kpi-users">1,305</div>
-<div class="kpi-change" id="kpi-users-change">&#9650; 266% from launch</div>
+<div class="kpi-value" id="kpi-users">1,361</div>
+<div class="kpi-change" id="kpi-users-change">&#9650; 281% from launch</div>
 <div class="kpi-context">Platform registrations</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Competitors</div>
-<div class="kpi-value" id="kpi-competitors">490</div>
-<div class="kpi-change" id="kpi-comp-change">&#9650; 268% from launch</div>
+<div class="kpi-value" id="kpi-competitors">677</div>
+<div class="kpi-change" id="kpi-comp-change">&#9650; 409% from launch</div>
 <div class="kpi-context">Horses registered for entry</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Competition Entries</div>
-<div class="kpi-value" id="kpi-entries">567</div>
+<div class="kpi-value" id="kpi-entries">1,712</div>
 <div class="kpi-change" id="kpi-entries-change">&#9650; All-time total</div>
-<div class="kpi-context">Across 2024, 2025, and 2026 YTD</div>
+<div class="kpi-context" id="kpi-entries-context">Across 2024, 2025, and 2026 YTD &middot; as of Dec 8, 2026</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Website Traffic</div>
@@ -144,7 +146,7 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 <div class="kpi-label">Social Media Followers</div>
 <div class="kpi-value" id="kpi-fb">20,198</div>
 <div class="kpi-change" id="kpi-fb-change">&#9650; 154% YoY</div>
-<div class="kpi-context">Organic, zero ad spend</div>
+<div class="kpi-context">Organic, zero ad spend &middot; as of Jun 2026</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label">Email Subscribers</div>
@@ -157,22 +159,17 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 <div class="revenue-banner">
 <div class="rev-block">
 <div class="rev-label">2024 Season Purse</div>
-<div class="rev-value">$275,178</div>
-<div class="rev-note">$155,178 entry-fee driven + $120K first-time discipline bonuses (12 winners)</div>
+<div class="rev-value" id="purse-2024">$275,178</div>
+<div class="rev-note" id="purse-2024-note">$155,178 entry-fee driven + $120K first-time discipline bonuses (12 winners)</div>
 </div>
 <div class="rev-block">
 <div class="rev-label">2025 Season Purse</div>
-<div class="rev-value">$199,363</div>
-<div class="rev-note">$189,363 entry-fee driven + $10K first-time discipline bonus (1 winner)</div>
+<div class="rev-value" id="purse-2025">$199,363</div>
+<div class="rev-note" id="purse-2025-note">$189,363 entry-fee driven + $10K first-time discipline bonus (1 winner)</div>
 </div>
 <div class="rev-block">
-<div class="rev-label">2026 Season Purse</div>
-<div class="rev-value" style="color: var(--gold-deep);">$135,287.50</div>
-<div class="rev-note">Current season purse value &middot; as of June</div>
-</div>
-<div class="rev-block">
-<div class="rev-label">Gross Revenue (All Sources)</div>
-<div class="rev-value" style="color: var(--gold-deep);">$1M+</div>
+<div class="rev-label">Program Revenue Since Launch</div>
+<div class="rev-value" style="color: var(--gold-deep);">~$1M</div>
 <div class="rev-note">Entry fees + sire enrollments + discipline unlocks</div>
 </div>
 </div>
@@ -180,80 +177,73 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 <div class="revenue-banner" style="border-color: var(--navy);">
 <div class="rev-block">
 <div class="rev-label">Entry-Fee Purse Growth (Organic)</div>
-<div class="rev-value" style="color: var(--gold-deep);">+22%</div>
-<div class="rev-note">$155K (2024) &rarr; $189K (2025), excluding one-time discipline bonuses</div>
+<div class="rev-value" style="color: var(--gold-deep);" id="growth-purse">+22%</div>
+<div class="rev-note" id="growth-purse-note">$155K (2024) &rarr; $189K (2025), excluding one-time discipline bonuses</div>
 </div>
 <div class="rev-block">
 <div class="rev-label">Entry Volume Growth</div>
-<div class="rev-value" style="color: var(--gold-deep);">+102%</div>
-<div class="rev-note">177 entries (2024) &rarr; 358 entries (2025)</div>
+<div class="rev-value" style="color: var(--gold-deep);" id="growth-entries">+110%</div>
+<div class="rev-note" id="growth-entries-note">263 entries (2024) &rarr; 551 entries (2025)</div>
 </div>
 </div>
 
 <div class="charts-grid">
 <div class="chart-card full-width">
 <div class="chart-title">Cumulative User Growth</div>
-<div class="chart-subtitle">Total registered users since launch (April 2024) &middot; actuals through March 2026</div>
+<div class="chart-subtitle" id="sub-users">Total registered users since launch (April 2024)</div>
 <div class="chart-container"><canvas id="userChart"></canvas></div>
 </div>
 </div>
 <div class="charts-grid">
 <div class="chart-card">
 <div class="chart-title">New Competitors by Month</div>
-<div class="chart-subtitle">Horses registering for competition entry &middot; actuals through March 2026</div>
+<div class="chart-subtitle" id="sub-comp">Horses registering for competition entry</div>
 <div class="chart-container"><canvas id="compChart"></canvas></div>
 </div>
 <div class="chart-card">
 <div class="chart-title">Social Media Audience</div>
-<div class="chart-subtitle">Organic follower growth, zero ad spend &middot; through June 2026</div>
+<div class="chart-subtitle">Organic follower growth, zero ad spend &middot; through June 2026 (not updated in the Dec 7 refresh)</div>
 <div class="chart-container"><canvas id="fbChart"></canvas></div>
 </div>
 </div>
 <div class="charts-grid">
 <div class="chart-card">
-<div class="chart-title">Monthly Entry Volume</div>
-<div class="chart-subtitle">Competition entries by month &middot; actuals through March 2026</div>
+<div class="chart-title">Entries and Entrants by Season</div>
+<div class="chart-subtitle" id="sub-entries">Competition entries (app, as of Dec 8, 2026) and ranked entrants per season (live leaderboards; 2026 in progress)</div>
 <div class="chart-container"><canvas id="entriesChart"></canvas></div>
 </div>
 <div class="chart-card">
+<div class="chart-title">Enrolled Sires Over Time</div>
+<div class="chart-subtitle" id="sub-sires">Enrolled sires by month &middot; daily Program Status Update snapshots</div>
+<div class="chart-container"><canvas id="siresChart"></canvas></div>
+</div>
+</div>
+<div class="charts-grid" id="purse-row">
+<div class="chart-card" id="purse-card">
 <div class="chart-title">Season Purse: Entry-Fee Driven vs. Added Money</div>
-<div class="chart-subtitle">Isolating organic entry growth from guaranteed added money &amp; bonuses</div>
+<div class="chart-subtitle">2024 and 2025 completed seasons &middot; isolating organic entry growth from guaranteed added money &amp; bonuses</div>
 <div class="chart-container"><canvas id="purseChart"></canvas></div>
+</div>
+<div class="chart-card">
+<div class="chart-title">Live Leaderboards</div>
+<div class="chart-subtitle">Real standings on legendarystakes.com, updated as events are scored</div>
+<div class="lb-links">
+<a class="lb-link" id="lb-2026" href="https://legendarystakes.com/leaderboard/?season=2026" target="_blank" rel="noopener"><span>2026 Season</span><em>In progress</em></a>
+<a class="lb-link" id="lb-2025" href="https://legendarystakes.com/leaderboard/?season=2025" target="_blank" rel="noopener"><span>2025 Season</span><em>Final results</em></a>
+<a class="lb-link" id="lb-2024" href="https://legendarystakes.com/leaderboard/?season=2024" target="_blank" rel="noopener"><span>2024 Season</span><em>Final results</em></a>
+</div>
 </div>
 </div>
 
 <div class="footer">
-Legendary Stakes &middot; Confidential Investor Material &middot; October 2026<br>
+Legendary Stakes &middot; Traction Dashboard &middot; <span id="ft-asof">As of Dec 7, 2026</span><br>
 Contact: shane@legendarystakes.com
 </div>
 </div>
 <script>
-const monthlyData = [
-{ month:"Apr 2024", season:"2024", users:357, userGrowth:357, stallions:462, competitors:133, compGrowth:133, entries:34, purse:8500 },
-{ month:"May 2024", season:"2024", users:385, userGrowth:11, stallions:463, competitors:164, compGrowth:3, entries:51, purse:12250 },
-{ month:"Jun 2024", season:"2024", users:406, userGrowth:21, stallions:464, competitors:166, compGrowth:2, entries:68, purse:15250 },
-{ month:"Jul 2024", season:"2024", users:427, userGrowth:21, stallions:464, competitors:167, compGrowth:1, entries:96, purse:19500 },
-{ month:"Aug 2024", season:"2024", users:460, userGrowth:33, stallions:464, competitors:173, compGrowth:6, entries:120, purse:23250 },
-{ month:"Sep 2024", season:"2024", users:484, userGrowth:24, stallions:464, competitors:184, compGrowth:11, entries:128, purse:25000 },
-{ month:"Oct 2024", season:"2024", users:520, userGrowth:36, stallions:464, competitors:191, compGrowth:7, entries:138, purse:26250 },
-{ month:"Nov 2024", season:"2024", users:549, userGrowth:29, stallions:464, competitors:209, compGrowth:18, entries:156, purse:29500 },
-{ month:"Dec 2024", season:"2024", users:621, userGrowth:72, stallions:467, competitors:242, compGrowth:33, entries:177, purse:32250 },
-{ month:"Jan 2025", season:"2025", users:714, userGrowth:93, stallions:468, competitors:270, compGrowth:28, entries:24, purse:4750 },
-{ month:"Feb 2025", season:"2025", users:846, userGrowth:132, stallions:459, competitors:321, compGrowth:51, entries:58, purse:9750 },
-{ month:"Mar 2025", season:"2025", users:964, userGrowth:118, stallions:459, competitors:345, compGrowth:24, entries:76, purse:12000 },
-{ month:"Apr 2025", season:"2025", users:1006, userGrowth:42, stallions:459, competitors:358, compGrowth:13, entries:90, purse:14250 },
-{ month:"May 2025", season:"2025", users:1034, userGrowth:28, stallions:459, competitors:364, compGrowth:6, entries:104, purse:17000 },
-{ month:"Jun 2025", season:"2025", users:1085, userGrowth:51, stallions:459, competitors:375, compGrowth:11, entries:168, purse:21000 },
-{ month:"Jul 2025", season:"2025", users:1100, userGrowth:15, stallions:459, competitors:387, compGrowth:12, entries:188, purse:27000 },
-{ month:"Aug 2025", season:"2025", users:1138, userGrowth:38, stallions:460, competitors:416, compGrowth:29, entries:245, purse:34000 },
-{ month:"Sep 2025", season:"2025", users:1161, userGrowth:23, stallions:460, competitors:427, compGrowth:11, entries:265, purse:36750 },
-{ month:"Oct 2025", season:"2025", users:1186, userGrowth:25, stallions:460, competitors:437, compGrowth:10, entries:274, purse:38250 },
-{ month:"Nov 2025", season:"2025", users:1210, userGrowth:24, stallions:461, competitors:449, compGrowth:12, entries:278, purse:39250 },
-{ month:"Dec 2025", season:"2025", users:1226, userGrowth:16, stallions:462, competitors:453, compGrowth:4, entries:358, purse:39250 },
-{ month:"Jan 2026", season:"2026", users:1272, userGrowth:46, stallions:462, competitors:473, compGrowth:20, entries:5, purse:1000 },
-{ month:"Feb 2026", season:"2026", users:1297, userGrowth:25, stallions:462, competitors:487, compGrowth:14, entries:20, purse:3500 },
-{ month:"Mar 2026", season:"2026", users:1305, userGrowth:8, stallions:446, competitors:490, compGrowth:3, entries:32, purse:8000 },
-];
+// All headline numbers and histories live in traction-data.json.  Update that file only.
+let T = null;       // loaded data
+let history = [];
 const fbData = [
 { month:"Jan 2025", followers:4500 },
 { month:"Feb 2025", followers:5400 },
@@ -274,8 +264,6 @@ const fbData = [
 { month:"May 2026", followers:18900 },
 { month:"Jun 2026", followers:20198 },
 ];
-const entryTotals = { all: 567, '2024': 177, '2025': 358, '2026': 32 };
-
 const NAVY = '#14110C';
 const NAVY_40 = 'rgba(20,17,12,0.12)';
 const GOLD = '#C9A02C';
@@ -285,37 +273,84 @@ Chart.defaults.font.family = "'Libre Franklin', -apple-system, BlinkMacSystemFon
 Chart.defaults.font.size = 12;
 Chart.defaults.color = '#6A6253';
 let currentSeason = 'all';
-let userChart, compChart, fbChartObj, entriesChart, purseChart;
-function getFiltered() {
-if (currentSeason === 'all') return monthlyData;
-return monthlyData.filter(d => d.season === currentSeason);
-}
+let userChart, compChart, fbChartObj, entriesChart, siresChart, purseChart;
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(iso) { const [y,m,d] = iso.split('-').map(Number); return MONTHS[m-1] + ' ' + d + ', ' + y; }
 function fmt(n) { return n.toLocaleString('en-US'); }
 function fmtK(n) { return n >= 1000 ? (n/1000).toFixed(0) + 'K' : fmt(n); }
+function money(n) { return '$' + fmt(n); }
+function pct(a, b) { return ((b - a) / Math.max(a, 1) * 100).toFixed(0); }
+function el(id) { return document.getElementById(id); }
+function getFiltered() {
+if (currentSeason === 'all') return history;
+return history.filter(d => d.season === currentSeason);
+}
+// Latest values for a season view: the headline for All Time and 2026, the last monthly point otherwise.
+function latestFor(season) {
+if (season === 'all' || season === '2026') return { users: T.headline.users, competitors: T.headline.competitors };
+const d = history.filter(h => h.season === season); const l = d[d.length - 1];
+return { users: l.users, competitors: l.competitors };
+}
 function setSeason(s) {
 currentSeason = s;
 document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
 event.target.classList.add('active');
 updateAll();
 }
+function applyStatic() {
+const asOf = fmtDate(T.as_of), entAsOf = fmtDate(T.entries_as_of);
+el('hdr-asof').textContent = asOf;
+el('hdr-note').textContent = 'Entries as of ' + entAsOf;
+el('ft-asof').textContent = 'As of ' + asOf;
+el('kpi-sires').textContent = fmt(T.headline.enrolled_sires);
+el('kpi-eligible').textContent = fmt(T.eligible_offspring.count) + ' eligible offspring as of ' + T.eligible_offspring.as_of;
+el('kpi-credited').textContent = money(T.credited_to_horsemen.amount);
+el('kpi-credited-change').innerHTML = '&#9650; ' + T.credited_to_horsemen.period.replace('-', '&ndash;');
+el('kpi-rev-context').textContent = T.revenue.headline;
+el('kpi-entries-context').textContent = 'Across 2024, 2025, and 2026 YTD \u00b7 as of ' + entAsOf;
+el('sub-entries').textContent = 'Competition entries (app, as of ' + entAsOf + ') and ranked entrants per season (live leaderboards; 2026 in progress)';
+const last = history[history.length - 1];
+el('sub-users').textContent = 'Total registered users since launch (April 2024) \u00b7 through ' + fmtDate(last.date || T.as_of);
+el('sub-comp').textContent = 'Horses registering for competition entry \u00b7 through ' + fmtDate(last.date || T.as_of);
+el('sub-sires').textContent = 'Enrolled sires by month \u00b7 through ' + fmtDate(last.date || T.as_of);
+['2024','2025','2026'].forEach(y => { if (T.leaderboards[y]) el('lb-' + y).href = T.leaderboards[y]; });
+// season purses (2024 and 2025 only; no 2026 purse is shown)
+const sp = T.season_purses;
+if (sp.show) {
+['2024','2025'].forEach(y => {
+const tot = sp[y].total, bon = sp[y].bonuses;
+el('purse-' + y).textContent = money(tot);
+el('purse-' + y + '-note').textContent = money(tot - bon) + ' entry-fee driven + ' + (y === '2024' ? '$120K first-time discipline bonuses (12 winners)' : '$10K first-time discipline bonus (1 winner)');
+});
+const o24 = sp['2024'].total - sp['2024'].bonuses, o25 = sp['2025'].total - sp['2025'].bonuses;
+el('growth-purse').textContent = '+' + pct(o24, o25) + '%';
+el('growth-purse-note').innerHTML = '$' + Math.round(o24/1000) + 'K (2024) &rarr; $' + Math.round(o25/1000) + 'K (2025), excluding one-time discipline bonuses';
+} else {
+document.querySelectorAll('#purse-2024, #purse-2025').forEach(n => n.closest('.rev-block').style.display = 'none');
+el('growth-purse').closest('.rev-block').style.display = 'none';
+el('purse-card').style.display = 'none';
+}
+const e = T.entries_by_year;
+el('growth-entries').textContent = '+' + pct(e['2024'], e['2025']) + '%';
+el('growth-entries-note').innerHTML = fmt(e['2024']) + ' entries (2024) &rarr; ' + fmt(e['2025']) + ' entries (2025)';
+}
 function updateKPIs() {
 const data = getFiltered();
-const last = data[data.length - 1];
 const first = data[0];
-document.getElementById('kpi-users').textContent = fmt(last.users);
-const userPctGrowth = ((last.users - first.users) / Math.max(first.users, 1) * 100).toFixed(0);
-document.getElementById('kpi-users-change').innerHTML = `&#9650; ${userPctGrowth}% growth`;
-document.getElementById('kpi-competitors').textContent = fmt(last.competitors);
-const compPctGrowth = ((last.competitors - first.competitors) / Math.max(first.competitors, 1) * 100).toFixed(0);
-document.getElementById('kpi-comp-change').innerHTML = `&#9650; ${compPctGrowth}% growth`;
-const totalEntries = entryTotals[currentSeason] ?? data[data.length-1].entries;
-document.getElementById('kpi-entries').textContent = fmt(totalEntries);
+const lt = latestFor(currentSeason);
+const fromLaunch = currentSeason === 'all' ? ' from launch' : ' growth';
+el('kpi-users').textContent = fmt(lt.users);
+el('kpi-users-change').innerHTML = `&#9650; ${pct(first.users, lt.users)}%${fromLaunch}`;
+el('kpi-competitors').textContent = fmt(lt.competitors);
+el('kpi-comp-change').innerHTML = `&#9650; ${pct(first.competitors, lt.competitors)}%${fromLaunch}`;
+const totalEntries = currentSeason === 'all' ? T.headline.entries_all_time : T.entries_by_year[currentSeason];
+el('kpi-entries').textContent = fmt(totalEntries);
 const seasonLabel = currentSeason === 'all' ? 'All-time total' : currentSeason + ' season';
-document.getElementById('kpi-entries-change').innerHTML = `&#9650; ${seasonLabel}`;
+el('kpi-entries-change').innerHTML = `&#9650; ${seasonLabel}`;
 }
 function buildUserChart() {
 const data = getFiltered();
-const ctx = document.getElementById('userChart').getContext('2d');
+const ctx = el('userChart').getContext('2d');
 if (userChart) userChart.destroy();
 userChart = new Chart(ctx, {
 type: 'line',
@@ -327,7 +362,7 @@ scales: { y: { beginAtZero: true, title: { display: true, text: 'Total Users' },
 }
 function buildCompChart() {
 const data = getFiltered();
-const ctx = document.getElementById('compChart').getContext('2d');
+const ctx = el('compChart').getContext('2d');
 if (compChart) compChart.destroy();
 const newComps = data.map((d, i) => {
 if (i === 0) return d.competitors;
@@ -343,7 +378,7 @@ scales: { y: { beginAtZero: true, title: { display: true, text: 'New Horses' } }
 });
 }
 function buildFBChart() {
-const ctx = document.getElementById('fbChart').getContext('2d');
+const ctx = el('fbChart').getContext('2d');
 if (fbChartObj) fbChartObj.destroy();
 const data = fbData;
 fbChartObj = new Chart(ctx, {
@@ -355,30 +390,39 @@ scales: { y: { beginAtZero: false, ticks: { callback: v => fmtK(v) } }, x: { tic
 });
 }
 function buildEntriesChart() {
-const data = getFiltered();
-const ctx = document.getElementById('entriesChart').getContext('2d');
+const ctx = el('entriesChart').getContext('2d');
 if (entriesChart) entriesChart.destroy();
-const monthlyEntries = data.map((d, i) => {
-if (i === 0) return d.entries;
-if (d.season !== data[i-1].season) return d.entries;
-return Math.max(0, d.entries - data[i-1].entries);
-});
+const years = ['2024', '2025', '2026'];
 entriesChart = new Chart(ctx, {
 type: 'bar',
+data: { labels: years.map(y => y === '2026' ? '2026 (YTD)' : y),
+datasets: [
+{ label: 'Competition entries', data: years.map(y => T.entries_by_year[y]), backgroundColor: NAVY, borderRadius: 4 },
+{ label: 'Ranked entrants', data: years.map(y => T.season_entrants[y]), backgroundColor: GOLD, borderRadius: 4 }
+] },
+options: { responsive: true, maintainAspectRatio: false,
+plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 16 } } },
+scales: { y: { beginAtZero: true, ticks: { callback: v => fmt(v) } } } }
+});
+}
+function buildSiresChart() {
+const ctx = el('siresChart').getContext('2d');
+if (siresChart) siresChart.destroy();
+const data = history;
+siresChart = new Chart(ctx, {
+type: 'line',
 data: { labels: data.map(d => d.month),
-datasets: [{ label: 'New Entries', data: monthlyEntries, backgroundColor: data.map(d => d.season === '2024' ? NAVY : d.season === '2025' ? GOLD : GREEN), borderRadius: 4 }] },
-options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-scales: { y: { beginAtZero: true, title: { display: true, text: 'Entries' } }, x: { ticks: { maxRotation: 45, autoSkip: true, maxTicksLimit: 8 } } } }
+datasets: [{ label: 'Enrolled sires', data: data.map(d => d.sires), borderColor: GOLD, backgroundColor: GOLD_40, fill: true, tension: 0.25, pointRadius: 3, pointHoverRadius: 6, borderWidth: 2.5 }] },
+options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display: false } },
+scales: { y: { beginAtZero: false, title: { display: true, text: 'Enrolled Sires' }, ticks: { callback: v => fmt(v) } }, x: { ticks: { maxRotation: 45, autoSkip: true, maxTicksLimit: 10 } } } }
 });
 }
 function buildPurseChart() {
-const ctx = document.getElementById('purseChart').getContext('2d');
+if (!T.season_purses.show) return;
+const ctx = el('purseChart').getContext('2d');
 if (purseChart) purseChart.destroy();
-const seasonData = [
-{ label: '2024 Season', organic: 155178, bonus: 120000, entries: 177 },
-{ label: '2025 Season', organic: 189363, bonus: 10000, entries: 358 },
-{ label: '2026 Season', organic: 11250, bonus: 124038, entries: 32 },
-];
+const sp = T.season_purses;
+const seasonData = ['2024', '2025'].map(y => ({ label: y + ' Season', organic: sp[y].total - sp[y].bonuses, bonus: sp[y].bonuses, entries: T.entries_by_year[y] }));
 purseChart = new Chart(ctx, {
 type: 'bar',
 data: { labels: seasonData.map(d => d.label),
@@ -392,8 +436,11 @@ tooltip: { callbacks: { afterBody: function(context) { const idx = context[0].da
 scales: { y: { beginAtZero: true, stacked: true, ticks: { callback: v => '$' + fmtK(v) } }, x: { stacked: true } } }
 });
 }
-function updateAll() { updateKPIs(); buildUserChart(); buildCompChart(); buildFBChart(); buildEntriesChart(); buildPurseChart(); }
-updateAll();
+function updateAll() { updateKPIs(); buildUserChart(); buildCompChart(); buildFBChart(); buildEntriesChart(); buildSiresChart(); buildPurseChart(); }
+fetch('traction-data.json', { cache: 'no-store' })
+.then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+.then(d => { T = d; history = d.history; applyStatic(); updateAll(); })
+.catch(err => { const n = document.createElement('div'); n.className = 'footer'; n.textContent = 'Live figures are temporarily unavailable.'; document.querySelector('.dashboard').prepend(n); console.error(err); });
 </script>
 </body>
 </html>
