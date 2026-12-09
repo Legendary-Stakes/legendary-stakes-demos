@@ -70,14 +70,49 @@ body { font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe 
 .header { flex-direction: column; align-items: flex-start; gap: 16px; }
 .revenue-banner { flex-direction: column; }
 }
+/* header base (moved from inline styles) */
+.header-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.header-logo { height: 64px; width: auto; flex: 0 0 auto; }
+/* Mobile: behave like the Scale page sticky top bar */
+@media (max-width: 600px) {
+.dashboard { padding: 0 12px 16px; }
+.charts-grid > * { min-width: 0; }
+.chart-container { min-width: 0; }
+.chart-container canvas { max-width: 100%; }
+.header { position: sticky; top: 0; z-index: 20; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 -12px 16px; padding: 10px 16px; border-radius: 0; }
+.header { flex-wrap: nowrap; }
+.header-left { gap: 10px; flex: 0 1 auto; }
+.header-left .subtitle { white-space: nowrap; }
+.header-logo { height: 24px; }
+/* the logo already carries the wordmark; keep one row like the Scale top bar */
+.header-left h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.header-left .subtitle { font-size: 12px; letter-spacing: 1.5px; margin-top: 1px; }
+.header-left { position: relative; }
+.header-right { text-align: right; flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
+.header-right .label { font-size: 11px; }
+.header-right .value { font-size: 14px; }
+.header-right .note { font-size: 11px; }
+.season-toggle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+.season-btn { padding: 8px 4px; font-size: 14px; text-align: center; }
+.kpis { gap: 12px; }
+.kpi-card { padding: 16px 14px; }
+.kpi-value { font-size: 34px; }
+.revenue-banner { padding: 20px 16px; }
+.chart-card { padding: 18px 14px; }
+.chart-container { height: 240px; }
+}
+@media (max-width: 360px) {
+.season-btn { font-size: 13px; }
+.kpis { grid-template-columns: 1fr; }
+}
 @media print { body { background: white; } .season-toggle { display: none; } }
 </style>
 </head>
 <body>
 <div class="dashboard">
 <div class="header">
-<div class="header-left" style="display: flex; align-items: center; gap: 20px;">
-<img src="https://legendarystakes.com/wp-content/uploads/2024/12/Logo_White.svg" alt="Legendary Stakes" style="height: 64px; width: auto;">
+<div class="header-left">
+<img class="header-logo" src="https://legendarystakes.com/wp-content/uploads/2024/12/Logo_White.svg" alt="Legendary Stakes" width="189" height="45">
 <div>
 <h1>Legendary Stakes</h1>
 <div class="subtitle">Traction Dashboard</div>
