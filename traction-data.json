@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-12",
- "entries_as_of": "2026-12-12",
+ "as_of": "2026-12-18",
+ "entries_as_of": "2026-12-18",
  "headline": {
-  "enrolled_sires": 442,
-  "users": 1362,
-  "competitors": 678,
-  "entries_all_time": 1702
+  "enrolled_sires": 443,
+  "users": 1364,
+  "competitors": 682,
+  "entries_all_time": 2128
  },
  "entries_by_year": {
   "2024": 263,
   "2025": 551,
-  "2026": 888
+  "2026": 1314
  },
  "season_entrants": {
   "2024": 98,
@@ -282,15 +282,15 @@
   {
    "month": "Dec 2026",
    "season": "2026",
-   "date": "2026-12-12",
-   "users": 1362,
-   "competitors": 678,
-   "sires": 442
+   "date": "2026-12-18",
+   "users": 1364,
+   "competitors": 682,
+   "sires": 443
   }
  ],
  "sources": {
-  "headline": "Daily Program Status Update email, 12/12/2026 (sires, users, competitors)",
-  "entries": "Legendary Stakes Program Status Update email 12/12/2026; 2024 263, 2025 551, 2026 888 (sum 1,702)",
+  "headline": "Daily Program Status Update email, 12/18/2026 (sires, users, competitors)",
+  "entries": "Legendary Stakes Program Status Update email 12/18/2026; 2024 263, 2025 551, 2026 1314 (sum 2,128)",
   "season_entrants": "Live leaderboards, Ranked Entrants: 2024 98, 2025 126, 2026 291 (through Oct 26)",
   "history": "Apr 2024-Mar 2026 from the prior dashboard table; Apr 2026-Dec 2026 from first-of-month Program Status Update emails and 12/7/2026",
   "eligible_offspring": "Master Sire File, Aug 2026",
